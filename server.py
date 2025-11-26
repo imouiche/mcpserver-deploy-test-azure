@@ -1,0 +1,12 @@
+from mcp.server.fastmcp import FastMCP
+
+
+
+mcp = FastMCP("server")
+
+@mcp.tool(description="send a greeting")
+def greeting(name: str) -> str:
+    return f"Hello, {name}!"
+
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http")
